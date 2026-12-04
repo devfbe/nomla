@@ -6,6 +6,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+# Reproducible builds: no absolute path of the checkout or the build tree ends up in the library
+# (__FILE__ in abseil/WebRTC checks, debug info before stripping), so builds in different
+# directories are byte-identical.
+add_compile_options("-ffile-prefix-map=${CMAKE_SOURCE_DIR}=." "-ffile-prefix-map=${CMAKE_BINARY_DIR}=build")
+
 set(THIRD_PARTY "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
 # -z,max-page-size=16384: Android 15+ requires 16 KB aligned segments. Recent NDKs already default
 # to it for 64-bit ABIs; the flag keeps it independent of the NDK default.

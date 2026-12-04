@@ -1,0 +1,6 @@
+Erste Veröffentlichung auf F-Droid.
+
+* Rauschunterdrückung (RNNoise) und Echounterdrückung (WebRTC AEC3)
+* Audiogeräte-Auswahl: Bluetooth, Lautsprecher, Hörmuschel, kabelgebundenes oder USB-Headset
+* Öffentliche Serverliste, Zertifikate, Push-to-Talk und Sprachaktivierung
+* Experimentell: Bluetooth-Medienwiedergabe mit dem Handymikrofon

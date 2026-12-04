@@ -34,6 +34,12 @@ val gitDescribe = providers.exec {
     commandLine("git", "describe", "--tags", "--match", "[0-9]*.[0-9]*.[0-9]*", "--always")
 }.standardOutput.asText.get().trim()
 
+// Build time shown on the about screen: the commit time, so that two builds of one commit are
+// byte-identical (F-Droid rebuilds the release and ships it only if it matches ours).
+val commitTimeMillis = providers.exec {
+    commandLine("git", "log", "-1", "--format=%ct")
+}.standardOutput.asText.get().trim().toLong() * 1000L
+
 android {
     namespace = "koeln.becker.nomla"
 
@@ -42,10 +48,10 @@ android {
         // Remember: a news string (app_news_items_*) in src/main/res/values*/strings.xml
         // and its entry in NEWS_ITEMS in src/main/java/koeln/becker/nomla/ui/DialogUtils.kt
         //     code:XYYZZbb (bb for build)
-        versionCode = 10000
+        versionCode = 20000
         versionName = gitDescribe
 
-        buildConfigField("long", "TIMESTAMP", "${System.currentTimeMillis()}L")
+        buildConfigField("long", "TIMESTAMP", "${commitTimeMillis}L")
         buildConfigField("String", "VERSIONTAG", "\"${gitDescribe.split("-")[0]}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

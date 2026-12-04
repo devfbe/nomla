@@ -1,0 +1,6 @@
+First release on F-Droid.
+
+* Noise suppression (RNNoise) and echo cancellation (WebRTC AEC3)
+* Audio device picker: Bluetooth, speaker, earpiece, wired or USB headset
+* Public server list, certificates, push-to-talk and voice activation
+* Experimental: Bluetooth media playback with the phone microphone
