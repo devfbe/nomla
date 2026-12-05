@@ -32,6 +32,7 @@ fill="currentColor" stroke="none">
     <nav class="site-nav" aria-label="Navigation">
       <ul>
         <li><a href="#was"><span lang="de">Was ist Nomla?</span><span lang="en">What is Nomla?</span></a></li>
+        <li><a href="#ansehen"><span lang="de">So sieht es aus</span><span lang="en">Screenshots</span></a></li>
         <li><a href="#installieren"><span lang="de">Installieren</span><span lang="en">Install</span></a></li>
         <li><a href="#einrichten"><span lang="de">Einrichten</span><span lang="en">Set up</span></a></li>
         <li><a href="technik.html"><span lang="de">Technik</span><span lang="en">Technology</span></a></li>
@@ -69,12 +70,26 @@ fill="currentColor" stroke="none">
     <p class="hero-lede" lang="de">Mumble für dein Android-Handy: mit anderen sprechen, klar und ohne Echo.</p>
     <p class="hero-lede" lang="en">Mumble for your Android phone: talk with others, clearly and without echo.</p>
 
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#installieren"><span lang="de">So installierst du Nomla</span><span lang="en">How to install Nomla</span></a>
-        <a class="btn btn-ghost" href="beta/nomla-0.1.0-158-g99553665-beta-debug.apk"><span lang="de">Beta direkt herunterladen</span><span lang="en">Download the beta directly</span></a>
+    <div class="hero-install">
+      <div>
+        <p class="hero-install-title"><span lang="de">Mit F-Droid installieren</span><span lang="en">Install with F-Droid</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="fdroidrepos://becker.koeln/nomla/fdroid/repo?fingerprint=16E33C12D2178FCBE6E333748C4AA5F701693A43806CD87F1DBC4073393C341C"><span lang="de">Nomla zu F-Droid hinzufügen</span><span lang="en">Add Nomla to F-Droid</span></a>
+        </div>
+        <p class="hero-note" lang="de">Am Handy tippst du auf den Knopf, am Computer scannst du den Code mit F-Droid. Danach findest du Nomla in F-Droid, und Updates kommen von selbst.</p>
+        <p class="hero-note" lang="en">On your phone, tap the button; on a computer, scan the code with F-Droid. Then Nomla is in F-Droid, and updates arrive on their own.</p>
+        <p class="hero-links">
+          <a href="#installieren"><span lang="de">Schritt für Schritt</span><span lang="en">Step by step</span></a>
+          <a href="https://github.com/devfbe/nomla/releases/download/0.2.1/nomla-0.2.1.apk"><span lang="de">APK ohne F-Droid herunterladen</span><span lang="en">Download the APK without F-Droid</span></a>
+        </p>
+        <p class="hero-note" lang="de">Version <span class="num">0.2.1</span>, für Android 12 und neuer.</p>
+        <p class="hero-note" lang="en">Version <span class="num">0.2.1</span>, for Android 12 and later.</p>
+      </div>
+      <figure class="hero-qr">
+        <img src="fdroid-qr.svg" width="176" height="176" alt="QR-Code: https://becker.koeln/nomla/fdroid/repo">
+        <figcaption><span lang="de">Mit F-Droid scannen</span><span lang="en">Scan with F-Droid</span></figcaption>
+      </figure>
     </div>
-      <p class="hero-note" lang="de">Version <span class="num">0.1.0-158-g99553665</span>, für Android 12 und neuer.</p>
-      <p class="hero-note" lang="en">Version <span class="num">0.1.0-158-g99553665</span>, for Android 12 and later.</p>
 
     <canvas id="trace" class="trace" aria-hidden="true"></canvas>
     <div class="trace-caption" aria-hidden="true">
@@ -122,38 +137,81 @@ fill="currentColor" stroke="none">
   </div>
 </section>
 
+<section id="ansehen" aria-labelledby="h-ansehen">
+  <div class="wrap">
+    <h2 id="h-ansehen"><span lang="de">So sieht Nomla aus</span><span lang="en">What Nomla looks like</span></h2>
+    <p class="intro" lang="de">Eine Runde auf einem Demo-Server, hier mit englischer Oberfläche. Nomla folgt der Sprache deines Handys.</p>
+    <p class="intro" lang="en">A round on a demo server. Nomla follows your phone's language.</p>
+    <ul class="shots">
+      <li>
+        <figure>
+          <img src="shots/start.webp" width="540" height="1200" loading="lazy" alt="">
+          <figcaption><span lang="de">Ohne eigenen Server reicht ein Tipp auf <span class="ui">Einfach reden</span>.</span><span lang="en">Without a server of your own, one tap on <span class="ui">Just talk</span> is enough.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="shots/channels.webp" width="540" height="1200" loading="lazy" alt="">
+          <figcaption><span lang="de">Die Kanäle: wer wo ist und wer stumm geschaltet ist.</span><span lang="en">The channels: who is where and who is muted.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="shots/chat.webp" width="540" height="1200" loading="lazy" alt="">
+          <figcaption><span lang="de">Der Chat des Kanals, neben dem Gespräch.</span><span lang="en">The channel's chat, next to the conversation.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="shots/audio.webp" width="540" height="1200" loading="lazy" alt="">
+          <figcaption><span lang="de">Audiogerät, Echo- und Rauschunterdrückung, mitten im Gespräch umschaltbar.</span><span lang="en">Audio device, echo cancellation and noise suppression, switchable mid-call.</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section id="installieren" aria-labelledby="h-installieren">
   <div class="wrap">
     <h2 id="h-installieren"><span lang="de">Installieren</span><span lang="en">Install</span></h2>
-    <p class="intro" lang="de">Nomla gibt es noch nicht im Play Store, sondern als Beta zum Herunterladen. Das dauert zwei Minuten. Die Bezeichnungen können je nach Handy etwas anders lauten.</p>
-    <p class="intro" lang="en">Nomla is not in the Play Store yet; the beta is a download. It takes two minutes. The wording may differ a little from phone to phone.</p>
+    <p class="intro" lang="de">Nomla gibt es noch nicht im Play Store und noch nicht im offiziellen F-Droid. Am einfachsten installierst du es über unser eigenes F-Droid-Repo, dann kommen Updates von selbst. Das dauert ein paar Minuten. Die Bezeichnungen können je nach Handy etwas anders lauten.</p>
+    <p class="intro" lang="en">Nomla is not in the Play Store or in the official F-Droid yet. The easiest way is our own F-Droid repo, so updates arrive on their own. It takes a few minutes. The wording may differ a little from phone to phone.</p>
     <ol class="steps">
       <li>
         <div>
-          <h3><span lang="de">APK herunterladen</span><span lang="en">Download the APK</span></h3>
-          <p lang="de">Öffne diese Seite auf dem Handy und tippe auf <a href="beta/nomla-0.1.0-158-g99553665-beta-debug.apk">Nomla Beta herunterladen</a>. Du brauchst Android 12 oder neuer.</p>
-          <p lang="en">Open this page on your phone and tap <a href="beta/nomla-0.1.0-158-g99553665-beta-debug.apk">Download Nomla Beta</a>. You need Android 12 or later.</p>
+          <h3><span lang="de">F-Droid installieren</span><span lang="en">Install F-Droid</span></h3>
+          <p lang="de">F-Droid ist ein App-Store für freie Apps. Falls du ihn noch nicht hast, hol ihn dir auf <a href="https://f-droid.org/">f-droid.org</a>. Für Nomla brauchst du Android 12 oder neuer.</p>
+          <p lang="en">F-Droid is an app store for free apps. If you don't have it yet, get it from <a href="https://f-droid.org/">f-droid.org</a>. Nomla needs Android 12 or later.</p>
         </div>
       </li>
       <li>
         <div>
-          <h3><span lang="de">Installation erlauben</span><span lang="en">Allow the install</span></h3>
-          <p lang="de">Öffne die heruntergeladene Datei. Beim ersten Mal fragt Android, ob dein Browser Apps installieren darf: Schalte <span class="ui">Aus dieser Quelle zulassen</span> ein und geh zurück.</p>
-          <p lang="en">Open the downloaded file. The first time, Android asks whether your browser may install apps: switch on <span class="ui">Allow from this source</span> and go back.</p>
+          <h3><span lang="de">Nomla-Repo hinzufügen</span><span lang="en">Add the Nomla repo</span></h3>
+          <p lang="de">Öffne diese Seite auf dem Handy und tippe auf <a href="fdroidrepos://becker.koeln/nomla/fdroid/repo?fingerprint=16E33C12D2178FCBE6E333748C4AA5F701693A43806CD87F1DBC4073393C341C">Nomla-Repo zu F-Droid hinzufügen</a>. F-Droid öffnet sich und fragt, ob es das Repo hinzufügen soll; bestätige das.</p>
+          <p lang="en">Open this page on your phone and tap <a href="fdroidrepos://becker.koeln/nomla/fdroid/repo?fingerprint=16E33C12D2178FCBE6E333748C4AA5F701693A43806CD87F1DBC4073393C341C">Add the Nomla repo to F-Droid</a>. F-Droid opens and asks whether to add the repo; confirm it.</p>
+          <p class="tip" lang="de">Liest du hier am Computer? Dann füge in F-Droid unter den Einstellungen bei den Repositories ein neues hinzu und scanne diesen Code:</p>
+          <p class="tip" lang="en">Reading this on a computer? Then add a new repository in F-Droid's settings and scan this code:</p>
+          <img class="qr" src="fdroid-qr.svg" width="176" height="176" alt="QR-Code: https://becker.koeln/nomla/fdroid/repo">
+          <p class="tip" lang="de">Der Fingerabdruck des Repos, falls du ihn prüfen willst: <code class="fingerprint">16E33C12D2178FCBE6E333748C4AA5F701693A43806CD87F1DBC4073393C341C</code></p>
+          <p class="tip" lang="en">The repo's fingerprint, if you want to check it: <code class="fingerprint">16E33C12D2178FCBE6E333748C4AA5F701693A43806CD87F1DBC4073393C341C</code></p>
         </div>
       </li>
       <li>
         <div>
-          <h3><span lang="de">Installieren</span><span lang="en">Install</span></h3>
-          <p lang="de">Tippe auf <span class="ui">Installieren</span>. Google Play Protect warnt eventuell, weil die App nicht aus dem Play Store kommt; über <span class="ui">Weitere Details</span> findest du <span class="ui">Trotzdem installieren</span>.</p>
-          <p lang="en">Tap <span class="ui">Install</span>. Google Play Protect may warn because the app does not come from the Play Store; under <span class="ui">More details</span> you find <span class="ui">Install anyway</span>.</p>
+          <h3><span lang="de">Nomla installieren</span><span lang="en">Install Nomla</span></h3>
+          <p lang="de">Suche in F-Droid nach Nomla und installiere es. Beim ersten Mal fragt Android, ob F-Droid Apps installieren darf: Schalte <span class="ui">Aus dieser Quelle zulassen</span> ein und geh zurück.</p>
+          <p lang="en">Search F-Droid for Nomla and install it. The first time, Android asks whether F-Droid may install apps: switch on <span class="ui">Allow from this source</span> and go back.</p>
+          <p class="tip" lang="de">Ohne F-Droid geht es auch: Lade die <a href="https://github.com/devfbe/nomla/releases/download/0.2.1/nomla-0.2.1.apk">APK direkt herunter</a> und öffne sie; dann fragt Android, ob dein Browser Apps installieren darf. Google Play Protect warnt eventuell, weil die App nicht aus dem Play Store kommt; über <span class="ui">Weitere Details</span> findest du <span class="ui">Trotzdem installieren</span>. Updates musst du dann selbst holen.</p>
+          <p class="tip" lang="en">You can do without F-Droid: <a href="https://github.com/devfbe/nomla/releases/download/0.2.1/nomla-0.2.1.apk">download the APK directly</a> and open it; Android then asks whether your browser may install apps. Google Play Protect may warn because the app does not come from the Play Store; under <span class="ui">More details</span> you find <span class="ui">Install anyway</span>. You then fetch updates yourself.</p>
         </div>
       </li>
       <li>
         <div>
-          <h3><span lang="de">Später aktualisieren</span><span lang="en">Updating later</span></h3>
-          <p lang="de">Eine neue Beta installierst du genauso über die alte. Server, Zertifikat und Einstellungen bleiben erhalten. Nomla läuft neben anderen Mumble-Apps wie Mumla; beide stören sich nicht.</p>
-          <p lang="en">Install a new beta the same way, over the old one. Servers, certificate and settings stay. Nomla runs alongside other Mumble apps such as Mumla; they don't get in each other's way.</p>
+          <h3><span lang="de">Updates</span><span lang="en">Updates</span></h3>
+          <p lang="de">F-Droid meldet neue Versionen von selbst. Server, Zertifikat und Einstellungen bleiben dabei erhalten. Sobald Nomla auch im offiziellen F-Droid steht, kommen Updates von dort genauso, ohne Neuinstallation: Beide Quellen liefern dieselbe, von uns signierte App.</p>
+          <p lang="en">F-Droid tells you about new versions on its own. Servers, certificate and settings stay. Once Nomla is in the official F-Droid too, updates from there work the same way, without reinstalling: both sources ship the same app, signed by us.</p>
+          <p class="tip" lang="de">Nomla läuft neben anderen Mumble-Apps wie Mumla; beide stören sich nicht. Auch die frühere <em>Nomla Beta</em> ist eine eigene App und bleibt neben Nomla installiert, bis du sie entfernst.</p>
+          <p class="tip" lang="en">Nomla runs alongside other Mumble apps such as Mumla; they don't get in each other's way. The earlier <em>Nomla Beta</em> is a separate app too and stays installed next to Nomla until you remove it.</p>
         </div>
       </li>
     </ol>

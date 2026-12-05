@@ -1,0 +1,3 @@
+* Die Serverliste zeigt die Version von Mumble-1.5-Servern vollständig an (statt „1.5.-1“).
+* Die Suche nach einem leeren Server zeigt ihr Ergebnis jetzt zuverlässig an.
+* Bildschirmfotos für den Store-Eintrag.

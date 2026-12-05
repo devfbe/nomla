@@ -1,0 +1,3 @@
+* The server list shows the full version of Mumble 1.5 servers (instead of "1.5.-1").
+* Finding an empty server now reliably shows its result.
+* Screenshots for the store listing.

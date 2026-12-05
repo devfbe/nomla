@@ -1,4 +1,4 @@
-// Nomla website: language switch and the hero's voice trace. No dependencies.
+// Nomla website: language switch, the screenshots' flip and the hero's voice trace. No dependencies.
 (function () {
   "use strict";
 
@@ -23,6 +23,19 @@
   document.querySelectorAll("[data-set-lang]").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
   });
+
+  // ----- screenshots: turn in when scrolled into view, where CSS cannot tie it to the scroll -----
+  var shots = document.querySelector(".shots");
+  var scrollDriven = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+  if (shots && !scrollDriven && "IntersectionObserver" in window) {
+    root.classList.add("flip-fallback");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { shots.classList.add("is-in"); seen.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    seen.observe(shots);
+  }
 
   // ----- voice trace: noisy on the left, clean on the right -----
   var canvas = document.getElementById("trace");
