@@ -39,9 +39,9 @@ class HtmlPlainTextTest {
     @Test
     fun bareLinksAreShortenedToTheirHost() {
         mapOf(
-            "see <a href=\"https://example.org/a/b\">https://example.org/a/b</a> and " +
-                "<a href=\"https://other.org/x\">named</a>" to "see <example.org> and named",
-            "<a href=\"https://a.org/1\">https://a.org/1</a> <a href=\"https://b.org/2\">https://b.org/2</a>" to
+            """see <a href="https://example.org/a/b">https://example.org/a/b</a> and """ +
+                """<a href="https://other.org/x">named</a>""" to "see <example.org> and named",
+            """<a href="https://a.org/1">https://a.org/1</a> <a href="https://b.org/2">https://b.org/2</a>""" to
                 "<a.org> <b.org>",
             "<a href=\"mailto:someone\">mailto:someone</a>" to "mailto:someone",
         ).forEach { (html, text) ->

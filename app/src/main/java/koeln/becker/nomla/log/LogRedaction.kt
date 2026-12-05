@@ -24,15 +24,15 @@ package koeln.becker.nomla.log
 object LogRedaction {
     private const val REDACTED = "<redacted>"
 
-    private val pem = Regex("-----BEGIN [A-Z0-9 ]+-----[\\s\\S]*?(-----END [A-Z0-9 ]+-----|\\z)")
+    private val pem = Regex("""-----BEGIN [A-Z0-9 ]+-----[\s\S]*?(-----END [A-Z0-9 ]+-----|\z)""")
 
     /** `mumble://user:secret@host`: the password between the colon and the at sign. */
-    private val urlPassword = Regex("(\\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\\s/:@]*):[^\\s/@]*@")
+    private val urlPassword = Regex("""(\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s/:@]*):[^\s/@]*@""")
 
     /** `password=…`, `accessTokens: [a, b]`, `"secret": "…"`, in any case, also as part of a longer name. */
     private val keyValue = Regex(
-        "(?i)([\\w-]*(?:password|passwd|passphrase|token|secret|credential)[\\w-]*\"?\\s*[=:]\\s*)" +
-            "(\\[[^\\]]*]|\"[^\"]*\"|'[^']*'|[^\\s,;)}\\]]+)",
+        """(?i)([\w-]*(?:password|passwd|passphrase|token|secret|credential)[\w-]*"?\s*[=:]\s*)""" +
+            """(\[[^\]]*]|"[^"]*"|'[^']*'|[^\s,;)}\]]+)""",
     )
 
     /** Certificate, key or other binary data encoded as base64 or hex. */

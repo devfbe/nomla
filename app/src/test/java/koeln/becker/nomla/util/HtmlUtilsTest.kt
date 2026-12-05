@@ -64,7 +64,7 @@ class HtmlUtilsTest {
     fun outgoingMarkupEscapesText() {
         mapOf(
             "<b>a</b> & \"q\"" to "&lt;b&gt;a&lt;/b&gt; &amp; &quot;q&quot;",
-            "a<https://a.org/\"x>" to "a&lt;<a href=\"https://a.org/\">https://a.org/</a>&quot;x&gt;",
+            """a<https://a.org/"x>""" to """a&lt;<a href="https://a.org/">https://a.org/</a>&quot;x&gt;""",
         ).forEach { (text, html) ->
             assertWithMessage(text).that(HtmlUtils.markupOutgoingMessage(text)).isEqualTo(html)
         }

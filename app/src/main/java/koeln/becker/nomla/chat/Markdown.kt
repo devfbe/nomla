@@ -29,11 +29,11 @@ object Markdown {
     private val CODE_BLOCK = Regex("```([\\s\\S]*?)```")
     private val LANGUAGE = Regex("[\\w+#.-]*")
     private val INLINE = Regex(
-        "`(?<code>[^`\\n]+)`" +
-            "|\\[(?<text>[^\\]\\n]+)]\\((?<href>https?://[^\\s)]+)\\)" +
+        """`(?<code>[^`\n]+)`""" +
+            """|\[(?<text>[^\]\n]+)]\((?<href>https?://[^\s)]+)\)""" +
             "|(?<url>${HtmlUtils.BARE_URL_PATTERN})" +
-            "|\\*\\*(?=\\S)(?<bold>.+?\\*?)(?<=\\S)\\*\\*(?!\\*)" +
-            "|\\*(?=\\S)(?<italic>[^*\\n]+?)(?<=\\S)\\*"
+            """|\*\*(?=\S)(?<bold>.+?\*?)(?<=\S)\*\*(?!\*)""" +
+            """|\*(?=\S)(?<italic>[^*\n]+?)(?<=\S)\*"""
     )
 
     fun toHtml(markdown: String): String {

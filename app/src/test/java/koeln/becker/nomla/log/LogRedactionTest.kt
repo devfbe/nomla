@@ -30,7 +30,7 @@ class LogRedactionTest {
             "keystorePassword: s3cret" to "keystorePassword: <redacted>",
             "PASSWORD=\"with spaces\"" to "PASSWORD=<redacted>",
             "accessTokens=[alpha, beta] rest" to "accessTokens=<redacted> rest",
-            "{\"secret\": \"x\"}" to "{\"secret\": <redacted>}",
+            """{"secret": "x"}""" to """{"secret": <redacted>}""",
             "token='abc';" to "token=<redacted>;",
         ).forEach { (input, expected) -> assertThat(redacted(input)).isEqualTo(expected) }
     }

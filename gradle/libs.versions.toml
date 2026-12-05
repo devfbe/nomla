@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.1"
+agp = "9.5.3"
 # AGP's built-in Kotlin compiles with whatever KGP is on the build classpath; the root build script
 # puts this one there instead of the older KGP AGP depends on.
 kotlin = "2.4.20"
@@ -20,8 +20,9 @@ androidx-viewpager2 = "1.1.0"
 material = "1.14.0"
 
 protobuf = "4.36.2"
-protobuf-plugin = "0.10.0"
-detekt = "1.23.8"
+protobuf-plugin = "0.10.1"
+# 2.x is still alpha, but 1.23.8 (the last 1.x) calls Gradle APIs that Gradle 10 removes.
+detekt = "2.0.0-alpha.7"
 bouncycastle = "1.86"
 minidns = "1.1.1"
 coil = "3.6.3"
@@ -37,7 +38,7 @@ androidx-test-ext-junit = "1.3.0"
 [libraries]
 android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
-detekt-gradlePlugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+detekt-gradlePlugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
@@ -88,4 +89,4 @@ android-test = ["androidx-test-core", "androidx-test-runner", "androidx-test-rul
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 protobuf = { id = "com.google.protobuf", version.ref = "protobuf-plugin" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }

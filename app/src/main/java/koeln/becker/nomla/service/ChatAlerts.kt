@@ -68,8 +68,7 @@ internal class ChatAlerts(
         val tts = tts
         val deafened = session.model.value?.self?.isSelfDeafened
         if (tts != null && formattedTtsMessage.length <= TTS_THRESHOLD && deafened == false) {
-            @Suppress("DEPRECATION")
-            tts.speak(formattedTtsMessage, TextToSpeech.QUEUE_ADD, null)
+            tts.speak(formattedTtsMessage, TextToSpeech.QUEUE_ADD, null, null)
         }
 
         // Every message notifies while enabled; there is no per-sender filter yet.

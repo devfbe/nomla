@@ -95,6 +95,9 @@ internal class ServerTrustManager(
     override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) =
         system.checkClientTrusted(chain, authType)
 
+    // X509TrustManager rejects by throwing; each outcome (empty chain, untrusted, changed) records its
+    // own failure first, so the throws stay apart.
+    @Suppress("ThrowsCount")
     override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
         serverChain = chain
         failure = TrustFailure.NONE

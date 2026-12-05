@@ -74,7 +74,7 @@ class ChatContentParserTest {
 
     @Test
     fun additionalImagesBecomePlaceholders() {
-        val content = parser.parse("<img src=\"a\"/>x<img src=\"b\"/>y") as ChatContent.Image
+        val content = parser.parse("""<img src="a"/>x<img src="b"/>y""") as ChatContent.Image
         assertThat(content.source).isEqualTo("a")
         assertThat(content.textBefore).isNull()
         assertThat(content.textAfter.toString()).isEqualTo("x[image]y")
@@ -95,7 +95,7 @@ class ChatContentParserTest {
 
     @Test
     fun severalImgTagsOnlyFirstBecomesImageContent() {
-        val content = parser.parse("<img src=\"one\"><img src=\"two\"><img src=\"three\">") as ChatContent.Image
+        val content = parser.parse("""<img src="one"><img src="two"><img src="three">""") as ChatContent.Image
         assertThat(content.source).isEqualTo("one")
         assertThat(content.textAfter.toString()).isEqualTo("[image][image]")
     }

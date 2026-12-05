@@ -711,9 +711,9 @@ class NomlaServiceTest {
     }
 
     private fun spoken(tts: TextToSpeech): List<String> {
-        val texts = mutableListOf<String>()
-        verify(atLeast = 0) { tts.speak(capture(texts), any(), any()) }
-        return texts
+        val texts = mutableListOf<CharSequence>()
+        verify(atLeast = 0) { tts.speak(capture(texts), any(), any(), any()) }
+        return texts.map { it.toString() }
     }
 
     @Test
@@ -723,7 +723,8 @@ class NomlaServiceTest {
         emit(NomlaEvent.TextMessage(textMessage("<b>hi</b> there")))
 
         verify(exactly = 1) {
-            tts.speak(app.getString(R.string.notification_message, "alice", "hi there"), TextToSpeech.QUEUE_ADD, null)
+            val expected = app.getString(R.string.notification_message, "alice", "hi there")
+            tts.speak(expected, TextToSpeech.QUEUE_ADD, null, null)
         }
     }
 
@@ -767,8 +768,8 @@ class NomlaServiceTest {
         emit(
             NomlaEvent.TextMessage(
                 textMessage(
-                    "see <a href=\"https://example.org/a/b\">https://example.org/a/b</a> and " +
-                        "<a href=\"https://other.org/x\">named</a>",
+                    """see <a href="https://example.org/a/b">https://example.org/a/b</a> and """ +
+                        """<a href="https://other.org/x">named</a>""",
                 ),
             ),
         )

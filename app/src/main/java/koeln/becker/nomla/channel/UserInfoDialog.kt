@@ -118,6 +118,6 @@ class UserInfoFormatter(private val context: Context) {
     private companion object {
         /** `UserStats.bandwidth` is in bytes per second. */
         const val BYTES_PER_KBIT = 125f
-        val COMMON_NAME = Regex("(?:^|,)CN=((?:[^,\\\\]|\\\\.)*)")
+        val COMMON_NAME = Regex("""(?:^|,)CN=((?:[^,\\]|\\.)*)""")
     }
 }

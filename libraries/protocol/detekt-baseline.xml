@@ -2,14 +2,13 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:MumbleLegacyPingDecoder.kt$MumbleLegacyPingDecoder$private fun readVarint(b: ByteArray): Long?</ID>
-    <ID>CyclomaticComplexMethod:UdpHealthMonitor.kt$UdpHealthMonitor$private fun decide( nowMicros: Long, usingUdp: Boolean, first: Sample, localDelta: Int, remoteDelta: Int, carriesBothWays: Boolean, ): Decision</ID>
-    <ID>LongParameterList:UdpHealthMonitor.kt$UdpHealthMonitor$( nowMicros: Long, usingUdp: Boolean, first: Sample, localDelta: Int, remoteDelta: Int, carriesBothWays: Boolean, )</ID>
-    <ID>ReturnCount:MumbleLegacyPingDecoder.kt$MumbleLegacyPingDecoder$fun decodeAsServer(packet: ByteArray): Long?</ID>
-    <ID>ReturnCount:MumbleLegacyPingDecoder.kt$MumbleLegacyPingDecoder$private fun readVarint(b: ByteArray): Long?</ID>
-    <ID>ReturnCount:UdpHealthMonitor.kt$UdpHealthMonitor$fun onTcpPing(nowMicros: Long, localGood: Int, remoteGood: Int, usingUdp: Boolean): Decision</ID>
-    <ID>ReturnCount:UdpHealthMonitor.kt$UdpHealthMonitor$private fun decide( nowMicros: Long, usingUdp: Boolean, first: Sample, localDelta: Int, remoteDelta: Int, carriesBothWays: Boolean, ): Decision</ID>
-    <ID>TooManyFunctions:FakeTransports.kt$FakeTcpTransport : TcpTransport</ID>
-    <ID>TooManyFunctions:NomlaTcp.kt$NomlaTcp : TcpTransport</ID>
+    <ID>CyclomaticComplexMethod:MumbleLegacyPingDecoder.kt:MumbleLegacyPingDecoder$private fun readVarint: Long?</ID>
+    <ID>CyclomaticComplexMethod:UdpHealthMonitor.kt:UdpHealthMonitor$private fun decide: Decision</ID>
+    <ID>ReturnCount:MumbleLegacyPingDecoder.kt:MumbleLegacyPingDecoder$fun decodeAsServer: Long?</ID>
+    <ID>ReturnCount:MumbleLegacyPingDecoder.kt:MumbleLegacyPingDecoder$private fun readVarint: Long?</ID>
+    <ID>ReturnCount:UdpHealthMonitor.kt:UdpHealthMonitor$fun onTcpPing: Decision</ID>
+    <ID>ReturnCount:UdpHealthMonitor.kt:UdpHealthMonitor$private fun decide: Decision</ID>
+    <ID>TooManyFunctions:FakeTransports.kt:FakeTcpTransport : TcpTransport</ID>
+    <ID>TooManyFunctions:NomlaTcp.kt:NomlaTcp : TcpTransport</ID>
   </CurrentIssues>
 </SmellBaseline>

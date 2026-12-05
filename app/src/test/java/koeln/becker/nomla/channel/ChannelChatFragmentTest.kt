@@ -1040,7 +1040,7 @@ class ChannelChatFragmentTest {
     @Test
     fun aSecondPictureInOneMessageIsWrittenOutAsThePlaceholder() {
         installThumbnailLoader()
-        add(info("<img src=\"data:image/png;base64,AAAA\"/>tail<img src=\"data:image/png;base64,BBBB\"/>"))
+        add(info("""<img src="data:image/png;base64,AAAA"/>tail<img src="data:image/png;base64,BBBB"/>"""))
         launch()
         drainMainUntil { itemCount() == 1 }
         layOutHost()

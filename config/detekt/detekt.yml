@@ -1,0 +1,7 @@
+# Overrides of detekt's default configuration (buildUponDefaultConfig): only what differs is listed.
+
+style:
+  StringShouldBeRawString:
+    # A string with a line break, carriage return or tab stays an escaped string: as a raw string it
+    # would spread over several lines or hide the character. Tests spell such input on purpose.
+    ignoredCharacters: ['\n', '\r', '\t']

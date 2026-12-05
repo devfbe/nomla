@@ -72,6 +72,8 @@ class DiagnosticCaptureExportTest {
     }
 
     @Test
+    // The CSV quoting is the subject: its doubled quotes stay spelled out one escape at a time.
+    @Suppress("StringShouldBeRawString")
     fun `writeEvents writes t_ms, name and value, quoting where needed`() {
         val out = StringBuilder()
         capture.writeEvents(out)

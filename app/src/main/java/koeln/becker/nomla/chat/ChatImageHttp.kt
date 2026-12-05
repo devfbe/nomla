@@ -98,6 +98,9 @@ private class RequestGuard(
     private val maxBytes: Long,
 ) : Interceptor {
 
+    // Each refusal (network off, too many redirects, a bad or scheme-changing target) is its own
+    // throw, as OkHttp's Interceptor reports a refusal.
+    @Suppress("ThrowsCount")
     override fun intercept(chain: Interceptor.Chain): Response {
         var request = chain.request().newBuilder()
             .header("User-Agent", userAgent)
