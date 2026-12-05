@@ -67,8 +67,8 @@ fill="currentColor" stroke="none">
         <span class="jack" aria-hidden="true"></span>
         <div class="stage-body">
           <h3><span lang="de">Aufnahme</span><span lang="en">Capture</span></h3>
-          <p lang="de">Nomla nimmt mit der normalen Mikrofonquelle auf, damit nicht die eigene Gesprächsverarbeitung des Handys vor Nomlas Echounterdrückung hängt: Zwei Echounterdrücker hintereinander zerhacken auf manchen Geräten die Sprache. Nur bei Bluetooth-Headsets oder auf Wunsch wird die Anrufquelle genutzt. Das Audio-Gerät wählt Nomla selbst: Headset vor Bluetooth vor Kabel vor Lautsprecher.</p>
-          <p lang="en">Nomla records from the plain microphone source, so the phone's own call processing does not sit in front of Nomla's echo canceller: two echo suppressors in a row chop speech on some devices. Only Bluetooth headsets, or a setting, use the call source. Nomla picks the audio device itself: preferred headset, then Bluetooth, then wired, then speaker.</p>
+          <p lang="de">Nomla nimmt mit der normalen Mikrofonquelle auf, damit nicht die eigene Gesprächsverarbeitung des Handys vor Nomlas Echounterdrückung hängt: Zwei Echounterdrücker hintereinander zerhacken auf manchen Geräten die Sprache. Nur bei Bluetooth-Headsets oder auf Wunsch wird die Anrufquelle genutzt. Das Audio-Gerät wählt Nomla selbst: gewähltes Headset vor Bluetooth- vor Kabel-Headset vor gewähltem eingebautem Gerät vor Lautsprecher.</p>
+          <p lang="en">Nomla records from the plain microphone source, so the phone's own call processing does not sit in front of Nomla's echo canceller: two echo suppressors in a row chop speech on some devices. Only Bluetooth headsets, or a setting, use the call source. Nomla picks the audio device itself: the headset you picked, then Bluetooth, then wired, then the built-in device you picked, then the speaker.</p>
           <dl class="values">
             <dt lang="de">Abtastrate</dt><dt lang="en">Sample rate</dt><dd>48 000 Hz</dd>
             <dt lang="de">Quelle</dt><dt lang="en">Source</dt><dd>MIC · VOICE_COMMUNICATION</dd>
@@ -109,8 +109,8 @@ fill="currentColor" stroke="none">
         <span class="jack" aria-hidden="true"></span>
         <div class="stage-body">
           <h3><span lang="de">Rauschunterdrückung</span><span lang="en">Noise suppression</span></h3>
-          <p lang="de">Zur Wahl stehen Speex („leicht“) oder RNNoise („stark“), ein kleines neuronales Netz. Damit RNNoise beim Gleichzeitig-Sprechen nicht die eigene Stimme frisst, lockert Nomla die Dämpfung, sobald die Gegenseite hörbar ist und du sprichst, und zieht sie danach wieder an.</p>
-          <p lang="en">Choose Speex ("light") or RNNoise ("strong"), a small neural network. So RNNoise does not eat your own voice while both sides talk, Nomla eases the attenuation while the far end is audible and you speak, and tightens it again afterwards.</p>
+          <p lang="de">Zur Wahl stehen Speex („leicht“) oder RNNoise („stark“), ein kleines neuronales Netz. Damit RNNoise beim Gleichzeitig-Sprechen nicht die eigene Stimme frisst, lockert Nomla bei eingeschalteter Echounterdrückung die Dämpfung, sobald die Gegenseite hörbar ist und du sprichst, und zieht sie danach wieder an.</p>
+          <p lang="en">Choose Speex ("light") or RNNoise ("strong"), a small neural network. So RNNoise does not eat your own voice while both sides talk, Nomla eases the attenuation while echo cancellation is on, the far end is audible and you speak, and tightens it again afterwards.</p>
           <dl class="values">
             <dt lang="de">Speex</dt><dt lang="en">Speex</dt><dd>−15 / −25 / −35 dB</dd>
             <dt lang="de">RNNoise-Grenze</dt><dt lang="en">RNNoise limit</dt><dd lang="de">18 dB (6–40 dB, unbegrenzt)</dd><dd lang="en">18 dB (6–40 dB, unlimited)</dd>
@@ -124,12 +124,14 @@ fill="currentColor" stroke="none">
         <span class="jack" aria-hidden="true"></span>
         <div class="stage-body">
           <h3><span lang="de">Sprechen erkennen</span><span lang="en">Detecting speech</span></h3>
-          <p lang="de">Bei Sprachaktivierung entscheidet eine Wahrscheinlichkeit mit Hysterese, ob gesendet wird, mit kurzer Nachlaufzeit, damit Wortenden nicht abgeschnitten werden. Alternativ Push-to-Talk (Bildschirmtaste, Hardware-Taste, Headset-Knopf, Overlay) oder Dauersenden.</p>
-          <p lang="en">With voice activation, a probability with hysteresis decides when to transmit, with a short hold so word endings are not cut. Alternatively push-to-talk (on-screen button, hardware key, headset button, overlay) or continuous.</p>
+          <p lang="de">Bei Sprachaktivierung setzt Nomla von selbst eine Schwelle zwischen Hintergrundgeräusch und deiner Stimme und folgt dabei dem Raum. Unter der Schwelle wird mit etwas Abstand wieder geschlossen, mit kurzer Nachlaufzeit, damit Wortenden nicht abgeschnitten werden. Wahlweise gibt es einen festen Pegel oder ein Sprachmodell. Alternativ Push-to-Talk (Bildschirmtaste, Hardware-Taste, Headset-Knopf, Overlay) oder Dauersenden.</p>
+          <p lang="en">With voice activation, Nomla sets a threshold between the background noise and your voice on its own and follows the room. It closes a little below that threshold, with a short hold so word endings are not cut. A fixed level or a speech model are available instead. Alternatively push-to-talk (on-screen button, hardware key, headset button, overlay) or continuous.</p>
           <dl class="values">
-            <dt lang="de">Öffnen / Schließen</dt><dt lang="en">Open / close</dt><dd>p ≥ 0.6 / p &lt; 0.3</dd>
+            <dt lang="de">Schwelle</dt><dt lang="en">Threshold</dt><dd lang="de">65 % zwischen Rauschen und Stimme</dd><dd lang="en">65 % between noise and voice</dd>
+            <dt lang="de">Schließen</dt><dt lang="en">Close</dt><dd lang="de">6 dB darunter</dd><dd lang="en">6 dB below</dd>
             <dt lang="de">Nachlauf</dt><dt lang="en">Hold</dt><dd>250 ms</dd>
-            <dt lang="de">Anlauf</dt><dt lang="en">Onset</dt><dd>0–30 ms</dd>
+            <dt lang="de">Anlauf</dt><dt lang="en">Onset</dt><dd lang="de">0–30 ms (Standard 10 ms)</dd><dd lang="en">0–30 ms (default 10 ms)</dd>
+            <dt lang="de">Sprachmodell</dt><dt lang="en">Speech model</dt><dd>p ≥ 0.6 / p &lt; 0.3</dd>
           </dl>
         </div>
       </li>
@@ -216,13 +218,13 @@ fill="currentColor" stroke="none">
       </div>
       <div>
         <h3><span lang="de">Unterwegs</span><span lang="en">On the go</span></h3>
-        <p lang="de">Bluetooth-Headsets werden auf Wunsch automatisch genutzt, Verbindungen laufen über Tor (Orbot), und Servernamen werden auch über SRV-Einträge aufgelöst.</p>
-        <p lang="en">Bluetooth headsets can be used automatically, connections can run over Tor (Orbot), and server names also resolve through SRV records.</p>
+        <p lang="de">Ein verbundenes Bluetooth-Headset nutzt Nomla von selbst (abschaltbar); experimentell spielt es auch in Musikqualität, während das Handy-Mikrofon aufnimmt. Verbindungen laufen auf Wunsch über Tor (Orbot), und Servernamen werden auch über SRV-Einträge aufgelöst.</p>
+        <p lang="en">Nomla uses a connected Bluetooth headset automatically (can be switched off); experimentally it can also play in music quality while the phone's microphone records. Connections can run over Tor (Orbot), and server names also resolve through SRV records.</p>
       </div>
       <div>
         <h3><span lang="de">Diagnose für Neugierige</span><span lang="en">Diagnostics for the curious</span></h3>
-        <p lang="de">Unter <span class="ui">Einstellungen › Sprechen &amp; Audio › Diagnose</span> schaltet <span class="ui">Debug-Funktionen aktivieren</span> zwei zusätzliche Seiten frei. <span class="ui">Live</span> zeigt jede Stufe der Audio-Kette mit ihrem Pegel, dazu Echo, Empfang, Netz und Gerät, als <span class="ui">Pult</span> oder <span class="ui">Liste</span>. <span class="ui">Aufnahme</span> nimmt 5, 10, 20 oder 30 Sekunden auf: jede Stufe vom Mikrofon bis zum gesendeten Paket als eigene Spur, dazu den Wiedergabe-Mix und bis zu vier Sprecher. Vorher bittet ein Hinweis um das Einverständnis der anderen, und während der Aufnahme zeigt Mumble allen auf dem Server, dass du aufnimmst; erlaubt der Server keine Aufnahmen, startet sie nicht. Solange du eine Spur abspielst, pausiert das Senden, damit die anderen sie nicht über dein Mikrofon hören. Geteilt wird eine ZIP-Datei mit WAV-Spuren, Messtabellen und einer Beschreibung, nie mit Namen, Passwörtern, Zertifikaten oder Chat (siehe <a href="#datenschutz">Datenschutz</a>). Mit <code>tools/diagnostics-report/report.py</code> machen Entwickler daraus offline einen Bericht.</p>
-        <p lang="en">Under <span class="ui">Settings › Speaking &amp; audio › Diagnostics</span>, <span class="ui">Enable debug features</span> adds two more pages. <span class="ui">Live</span> shows every stage of the audio chain with its level, plus echo, receive, network and device, as <span class="ui">Console</span> or <span class="ui">List</span>. <span class="ui">Recording</span> captures 5, 10, 20 or 30 seconds: every stage from the microphone to the sent packet as a track of its own, plus the playback mix and up to four speakers. First a notice asks for the others' consent, and while recording, Mumble shows everyone on the server that you are recording; if the server does not allow recordings, none starts. While you play a track, transmission pauses, so the others do not hear it through your microphone. What you share is a ZIP file with WAV tracks, measurement tables and a description, never with names, passwords, certificates or chat (see <a href="#datenschutz">Privacy</a>). Developers turn it into a report offline with <code>tools/diagnostics-report/report.py</code>.</p>
+        <p lang="de">Unter <span class="ui">Einstellungen › Sprechen &amp; Audio › Diagnose</span> schaltet <span class="ui">Debug-Funktionen aktivieren</span> zwei zusätzliche Seiten frei. <span class="ui">LIVE</span> zeigt jede Stufe der Audio-Kette mit ihrem Pegel, dazu Echo, Empfang, Netz und Gerät, als <span class="ui">Pult</span> oder <span class="ui">Liste</span>. <span class="ui">AUFNAHME</span> nimmt 5, 10, 20 oder 30 Sekunden auf: jede Stufe vom Mikrofon bis zum gesendeten Paket als eigene Spur, dazu den Wiedergabe-Mix und bis zu vier Sprecher. Vorher bittet ein Hinweis um das Einverständnis der anderen, und während der Aufnahme zeigt Mumble allen auf dem Server, dass du aufnimmst; erlaubt der Server keine Aufnahmen, startet sie nicht. Solange du eine Spur abspielst, pausiert das Senden, damit die anderen sie nicht über dein Mikrofon hören. Geteilt wird eine ZIP-Datei mit WAV-Spuren, Messtabellen und einer Beschreibung, nie mit Namen, Passwörtern, Zertifikaten oder Chat (siehe <a href="#datenschutz">Datenschutz</a>). Mit <code>tools/diagnostics-report/report.py</code> machen Entwickler daraus offline einen Bericht.</p>
+        <p lang="en">Under <span class="ui">Settings › Speaking &amp; audio › Diagnostics</span>, <span class="ui">Enable debug features</span> adds two more pages. <span class="ui">LIVE</span> shows every stage of the audio chain with its level, plus echo, receive, network and device, as <span class="ui">Console</span> or <span class="ui">List</span>. <span class="ui">RECORDING</span> captures 5, 10, 20 or 30 seconds: every stage from the microphone to the sent packet as a track of its own, plus the playback mix and up to four speakers. First a notice asks for the others' consent, and while recording, Mumble shows everyone on the server that you are recording; if the server does not allow recordings, none starts. While you play a track, transmission pauses, so the others do not hear it through your microphone. What you share is a ZIP file with WAV tracks, measurement tables and a description, never with names, passwords, certificates or chat (see <a href="#datenschutz">Privacy</a>). Developers turn it into a report offline with <code>tools/diagnostics-report/report.py</code>.</p>
       </div>
     </div>
   </div>
@@ -311,8 +313,8 @@ fill="currentColor" stroke="none">
       </div>
       <div>
         <h3><span lang="de">Werkzeuge</span><span lang="en">Toolchain</span></h3>
-        <p lang="de">Kotlin 2.4, Android Gradle Plugin 9.5, JDK 21, NDK 29, CMake 4.1. Mindestens Android 12 (API 31), gebaut gegen API 37.</p>
-        <p lang="en">Kotlin 2.4, Android Gradle Plugin 9.5, JDK 21, NDK 29, CMake 4.1. Android 12 (API 31) or later, built against API 37.</p>
+        <p lang="de">Kotlin 2.4, Gradle 9.9, Android Gradle Plugin 9.5, JDK 21, NDK 29, CMake 4.1. Mindestens Android 12 (API 31), gebaut gegen API 37.</p>
+        <p lang="en">Kotlin 2.4, Gradle 9.9, Android Gradle Plugin 9.5, JDK 21, NDK 29, CMake 4.1. Android 12 (API 31) or later, built against API 37.</p>
       </div>
     </div>
   </div>
