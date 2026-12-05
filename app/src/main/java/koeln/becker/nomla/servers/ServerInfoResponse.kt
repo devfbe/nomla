@@ -19,6 +19,7 @@
 package koeln.becker.nomla.servers
 
 import koeln.becker.nomla.mumble.model.Server
+import koeln.becker.nomla.mumble.protobuf.MumbleUDP
 import java.nio.ByteBuffer
 
 /* The ping reply: version, the request's identifier, users, maximum users, bandwidth; the app reads three. */
@@ -26,35 +27,77 @@ private const val VERSION_OFFSET = 0
 private const val CURRENT_USERS_OFFSET = 12
 private const val MAXIMUM_USERS_OFFSET = 16
 
-/** The version is `major.minor.patch`, a byte each, in the low three bytes. */
+/** The legacy version is `major.minor.patch`, an unsigned byte each, in the low three bytes. */
 private const val MAJOR_SHIFT = 16
 private const val MINOR_SHIFT = 8
+private const val BYTE_MASK = 0xFF
 
-/** A server's answer to a UDP ping. A [isDummy] response stands for a ping that got no answer. */
+/**
+ * A 1.5 server cannot fit its patch number into the legacy byte and sends 255 instead (1.5.939
+ * answers 1.5.255), so 255 means "unknown" and is left out of the version string.
+ */
+private const val LEGACY_PATCH_CLAMPED = 0xFF
+
+/** The version v2 is `major.minor.patch`, sixteen bits each, above sixteen reserved bits. */
+private const val V2_MAJOR_SHIFT = 48
+private const val V2_MINOR_SHIFT = 32
+private const val V2_PATCH_SHIFT = 16
+private const val V2_PART_MASK = 0xFFFFL
+
+/**
+ * A server's answer to a UDP ping. A [isDummy] response, the one without a [server], stands for a
+ * ping that got no answer.
+ *
+ * [version] is in the legacy `0xMMmmpp` format whatever the reply's format, so versions compare as
+ * numbers; [versionString] is the exact version when the server sent one.
+ */
 class ServerInfoResponse private constructor(
     val server: Server?,
     val version: Int,
+    val versionString: String,
     val currentUsers: Int,
     val maximumUsers: Int,
     val latency: Int,
-    val isDummy: Boolean,
 ) {
-    /** Parses the 24-byte ping reply [response] from [server]. */
+    val isDummy: Boolean get() = server == null
+
+    /** Parses the 24-byte legacy ping reply [response] from [server]. */
     constructor(server: Server, response: ByteArray, latency: Int) : this(
         server = server,
         version = ByteBuffer.wrap(response).getInt(VERSION_OFFSET),
+        versionString = legacyVersionString(ByteBuffer.wrap(response).getInt(VERSION_OFFSET)),
         currentUsers = ByteBuffer.wrap(response).getInt(CURRENT_USERS_OFFSET),
         maximumUsers = ByteBuffer.wrap(response).getInt(MAXIMUM_USERS_OFFSET),
         latency = latency,
-        isDummy = false,
     )
 
-    constructor() : this(null, 0, 0, 0, 0, true)
+    /** Takes the extended information of a 1.5 server's protobuf ping reply [reply] from [server]. */
+    constructor(server: Server, reply: MumbleUDP.Ping, latency: Int) : this(
+        server = server,
+        version = legacyVersionOf(reply.serverVersionV2),
+        versionString = v2VersionString(reply.serverVersionV2),
+        currentUsers = reply.userCount,
+        maximumUsers = reply.maxUserCount,
+        latency = latency,
+    )
 
-    val versionString: String
-        get() = "%d.%d.%d".format(
-            (version shr MAJOR_SHIFT).toByte().toInt(),
-            (version shr MINOR_SHIFT).toByte().toInt(),
-            version.toByte().toInt(),
-        )
+    constructor() : this(null, 0, "", 0, 0, 0)
+}
+
+private fun legacyVersionString(version: Int): String {
+    val major = (version shr MAJOR_SHIFT) and BYTE_MASK
+    val minor = (version shr MINOR_SHIFT) and BYTE_MASK
+    val patch = version and BYTE_MASK
+    return if (patch == LEGACY_PATCH_CLAMPED) "$major.$minor" else "$major.$minor.$patch"
+}
+
+private fun v2Part(version: Long, shift: Int): Int = ((version shr shift) and V2_PART_MASK).toInt()
+
+private fun v2VersionString(version: Long): String =
+    "${v2Part(version, V2_MAJOR_SHIFT)}.${v2Part(version, V2_MINOR_SHIFT)}.${v2Part(version, V2_PATCH_SHIFT)}"
+
+/** The legacy encoding of a version v2, each part capped at a byte as a 1.5 server caps it. */
+private fun legacyVersionOf(version: Long): Int {
+    fun part(shift: Int) = minOf(v2Part(version, shift), BYTE_MASK)
+    return (part(V2_MAJOR_SHIFT) shl MAJOR_SHIFT) or (part(V2_MINOR_SHIFT) shl MINOR_SHIFT) or part(V2_PATCH_SHIFT)
 }
