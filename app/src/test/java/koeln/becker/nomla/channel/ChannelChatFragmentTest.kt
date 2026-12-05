@@ -46,7 +46,9 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.slot
+import io.mockk.unmockkObject
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import org.junit.After
@@ -84,6 +86,7 @@ import koeln.becker.nomla.chat.ImageGallerySaver
 import koeln.becker.nomla.chat.ImageResult
 import koeln.becker.nomla.chat.ImageViewerDialogFragment
 import koeln.becker.nomla.chat.OutgoingImagePreparer
+import koeln.becker.nomla.chat.OutgoingImageEncoder
 import koeln.becker.nomla.chat.TestImages
 import koeln.becker.nomla.session.SessionManager
 import koeln.becker.nomla.testing.FileProviderCache
@@ -107,6 +110,11 @@ import koeln.becker.nomla.testing.tapThrough
 import koeln.becker.nomla.testing.textMessage
 import koeln.becker.nomla.testing.stubState
 import java.io.ByteArrayOutputStream
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+/** How long a held encoding waits for the test to release it before it fails loudly. */
+private const val ENCODE_GATE_SECONDS = 10L
 
 /**
  * Driven through a real host: the app's session manager holds the session, whose events feed the
@@ -1147,12 +1155,28 @@ class ChannelChatFragmentTest {
 
     @Test
     fun theSpinnerIsUpWhileAnImageIsBeingEncoded() {
-        model.value = model(settings = settings(0))
-        launch()
-        assertThat(progress.visibility).isEqualTo(View.GONE)
-        fragment.sendImage(smallBitmap())
-        assertThat(progress.visibility).isEqualTo(View.VISIBLE)
-        drainMainUntil { progress.visibility == View.GONE }
+        // The encoding is held until the spinner has been seen: a quick encode can finish before the
+        // main thread asks for its result, and then withContext returns without suspending, busy
+        // goes true and false in one go and the conflating StateFlow shows only false.
+        val encoding = CountDownLatch(1)
+        mockkObject(OutgoingImageEncoder)
+        every { OutgoingImageEncoder.encode(any(), any()) } answers {
+            check(encoding.await(ENCODE_GATE_SECONDS, TimeUnit.SECONDS)) { "encoding was never released" }
+            callOriginal()
+        }
+        try {
+            model.value = model(settings = settings(0))
+            launch()
+            assertThat(progress.visibility).isEqualTo(View.GONE)
+            fragment.sendImage(smallBitmap())
+            idleMainLooper()
+            assertThat(progress.visibility).isEqualTo(View.VISIBLE)
+            encoding.countDown()
+            drainMainUntil { progress.visibility == View.GONE }
+        } finally {
+            encoding.countDown()
+            unmockkObject(OutgoingImageEncoder)
+        }
     }
 
     @Test

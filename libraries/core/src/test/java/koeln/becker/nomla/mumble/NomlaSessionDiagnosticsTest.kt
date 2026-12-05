@@ -75,7 +75,7 @@ class NomlaSessionDiagnosticsTest {
     private fun ArmedRecording.loggedEvents(): List<DiagnosticEvent> = events.freeze(t0Nanos)
 
     private fun NomlaSessionHarness.talk() {
-        val listener = audioFactory.hosts.last().encodeListener
+        val listener = awaitAudioHost().encodeListener
         listener.onTalkingStateChanged(true)
         mainLooper.idle()
         listener.onTalkingStateChanged(false)
@@ -106,6 +106,7 @@ class NomlaSessionDiagnosticsTest {
     fun `the session hands its hub to the audio host`() {
         val harness = harnesses.start()
         harness.connectAsSelf()
+        harness.awaitAudioHost()
 
         assertThat(harness.audioFactory.hosts).isNotEmpty()
         for (host in harness.audioFactory.hosts) {
@@ -148,6 +149,7 @@ class NomlaSessionDiagnosticsTest {
     fun `a transmit hold stays local and ends with its handle`() {
         val harness = harnesses.start()
         val tcp = harness.connectAsSelf()
+        harness.awaitAudioHost()
         val userStatesBefore = tcp.sentMessages.filterIsInstance<Mumble.UserState>().size
 
         val handle = harness.session.diagnostics.holdTransmission()
@@ -261,7 +263,7 @@ class NomlaSessionDiagnosticsTest {
         hub.arm(SECONDS)
         val armed = checkNotNull(hub.armed)
         harness.connectAsSelf()
-        val host = harness.audioFactory.hosts.last()
+        val host = harness.awaitAudioHost()
 
         host.encodeListener.onTalkingStateChanged(true)
         harness.mainLooper.idle()

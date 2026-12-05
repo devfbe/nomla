@@ -214,6 +214,10 @@ class PublicServerListFragment :
             .setMessage(R.string.server_match_progress)
             .setCancelable(true)
             .create()
+        // Shown before the match starts: a match can finish inside launch (Main.immediate, and a
+        // ping done before withContext suspends returns without a dispatch), and a progress dialog
+        // shown after its dismiss would cover the result and never close.
+        progressDialog.show()
         val job = viewLifecycleOwner.lifecycleScope.launch {
             val response = try {
                 publicServers.match(countryCode)
@@ -223,7 +227,6 @@ class PublicServerListFragment :
             showMatchResult(response)
         }
         progressDialog.setOnCancelListener { job.cancel(CancellationException("match cancelled")) }
-        progressDialog.show()
     }
 
     private fun showMatchResult(response: ServerInfoResponse?) {

@@ -59,7 +59,8 @@ class NomlaSessionAudioTest {
 
     private fun audioUp(h: NomlaSessionHarness, count: Int = 1) =
         h.drainUntil("audio pipeline $count") {
-            h.audioFactory.created.size == count
+            // The factory lists a pipeline before the controller has taken it as the running one.
+            h.audioFactory.created.size == count && h.session.audioSession.controller.isRunning
         }
 
     @Test

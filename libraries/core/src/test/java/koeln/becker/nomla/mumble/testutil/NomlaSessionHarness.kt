@@ -25,6 +25,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowLooper
 import koeln.becker.nomla.mumble.NomlaSession
 import koeln.becker.nomla.mumble.Session
+import koeln.becker.nomla.mumble.audio.AudioHost
 import koeln.becker.nomla.mumble.audio.AudioSettings
 import koeln.becker.nomla.mumble.audio.PipelineSettings
 import koeln.becker.nomla.mumble.audio.routing.CommunicationDevices
@@ -179,6 +180,18 @@ internal class NomlaSessionHarness(
         val tcp = openSocket(index)
         synchronize(tcp)
         return tcp
+    }
+
+    /**
+     * Waits for the first pipeline to be built and returns its host. [synchronize] only waits for
+     * the route: the controller builds the pipeline on its own thread, so right after a sync the
+     * factory may not have been called yet.
+     */
+    fun awaitAudioHost(): AudioHost {
+        drainUntil("the pipeline running") {
+            audioFactory.created.isNotEmpty() && session.audioSession.controller.isRunning
+        }
+        return audioFactory.hosts.last()
     }
 
     /**

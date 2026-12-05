@@ -19,6 +19,7 @@ package koeln.becker.nomla.servers
 
 import android.content.DialogInterface
 import android.os.Looper
+import android.os.SystemClock
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -54,6 +55,12 @@ import koeln.becker.nomla.testing.replaceParts
 import java.nio.ByteBuffer
 import java.time.Duration
 import java.util.concurrent.atomic.AtomicInteger
+
+/** PublicServerListFragment's COUNT_SETTLE_TIME. */
+private const val COUNT_SETTLE_MILLIS = 700L
+
+/** PublicServersViewModel's REPLIES_SETTLE_TIME. */
+private const val REPLIES_SETTLE_MILLIS = 1_000L
 
 @RunWith(RobolectricTestRunner::class)
 class PublicServerListFragmentTest {
@@ -124,6 +131,13 @@ class PublicServerListFragmentTest {
         }
 
     private fun latestDialog() = ShadowDialog.getLatestDialog() as AlertDialog
+
+    /**
+     * Milliseconds the paused clock moved since [since]. drainMainUntil idles in real time, and every
+     * frame a view asks for meanwhile moves Robolectric's clock on (15 ms each), so on a slow machine
+     * a wait can pass a debounce by itself; "not yet" holds only while less than it has passed.
+     */
+    private fun clockMillisSince(since: Long) = SystemClock.uptimeMillis() - since
 
     @Test
     fun whileLoadingOnlyTheProgressShows() {
@@ -209,6 +223,7 @@ class PublicServerListFragmentTest {
 
     @Test
     fun repliesUpdateTheRowsInPlaceAndOnlyTheSortControlReorders() {
+        val shownAt = SystemClock.uptimeMillis()
         val fragment = showList(
             pinger(
                 users = mapOf("Bravo" to 1, "alpha" to 9, "Charlie" to 5),
@@ -219,7 +234,10 @@ class PublicServerListFragmentTest {
             val users = fragment.grid().laidOutRows().map { it.findViewById<TextView>(R.id.server_row_usercount).text }
             users.count { it.isNotEmpty() } == servers.size
         }
-        assertThat(fragment.shownNames()).containsExactly("Bravo", "alpha", "Charlie").inOrder()
+        // Until the replies settle (1 s) the cards stay where the download put them.
+        if (clockMillisSince(shownAt) < REPLIES_SETTLE_MILLIS) {
+            assertThat(fragment.shownNames()).containsExactly("Bravo", "alpha", "Charlie").inOrder()
+        }
 
         fragment.requireView().findViewById<Button>(R.id.server_sort_ping).performClick()
         drainMainUntil(description = "by ping") { fragment.shownNames() == listOf("Bravo", "Charlie", "alpha") }
@@ -236,9 +254,12 @@ class PublicServerListFragmentTest {
         assertThat(count.accessibilityLiveRegion).isEqualTo(View.ACCESSIBILITY_LIVE_REGION_POLITE)
         assertThat(count.text.toString()).isEqualTo("3 servers")
 
+        val typedAt = SystemClock.uptimeMillis()
         fragment.requireView().findViewById<EditText>(R.id.server_search).setText("alpha")
         drainMainUntil(description = "the filtered list") { fragment.shownNames() == listOf("alpha") }
-        assertThat(count.text.toString()).isEqualTo("3 servers")
+        if (clockMillisSince(typedAt) < COUNT_SETTLE_MILLIS) {
+            assertThat(count.text.toString()).isEqualTo("3 servers")
+        }
 
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         assertThat(count.text.toString()).isEqualTo("1 server")
