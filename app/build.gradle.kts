@@ -88,6 +88,14 @@ android {
         }
     }
 
+    // Play would otherwise install only the device language's resources, and the in-app language
+    // picker (setApplicationLocales) could switch to a language that is not on the phone.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     packaging {
         resources {
             // protoc inputs shipped by protobuf-javalite; the lite runtime never reads them.
