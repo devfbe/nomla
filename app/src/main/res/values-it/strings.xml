@@ -260,6 +260,8 @@
     <string name="audio_device_automatic">Automatico</string>
     <string name="audio_device_automatic_current">Automatico (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (non connesso)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (microfono delle cuffie)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (microfono del telefono)</string>
     <string name="microphone_blocked">Microfono bloccato da Android – apri Nomla per trasmettere di nuovo.</string>
     <string name="self_status_muted">Muto</string>
     <string name="self_status_deafened">Escluso</string>

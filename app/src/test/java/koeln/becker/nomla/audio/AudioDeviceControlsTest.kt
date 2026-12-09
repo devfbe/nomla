@@ -49,6 +49,9 @@ import koeln.becker.nomla.testing.stubState
  * is (or, without a session, could be) the one in use. A choice is saved; with a session it also
  * goes to the session, without one nothing reaches `AudioManager`. Default and takeover rules
  * belong to `AudioRouter`.
+ *
+ * A Bluetooth headset is offered twice, with its own microphone and with the phone's; the latter
+ * is the media playback setting, which a choice of the headset writes.
  */
 @RunWith(RobolectricTestRunner::class)
 class AudioDeviceControlsTest {
@@ -83,14 +86,27 @@ class AudioDeviceControlsTest {
 
     private fun selected(): List<Int?> = controls.choices().filter { it.selected }.map { it.id }
 
+    private fun selectedLabels(): List<String> = controls.choices().filter { it.selected }.map { it.label }
+
+    private fun headsetMic(name: String) = app.getString(R.string.audio_device_bluetooth_headset_mic, name)
+
+    private fun phoneMic(name: String) = app.getString(R.string.audio_device_bluetooth_phone_mic, name)
+
+    /** Chooses as the panel does, with the entry for [id] and [phoneMicrophone]. */
+    private fun choose(id: Int?, phoneMicrophone: Boolean = false) =
+        controls.choose(AudioDeviceChoice(id, "", selected = false, phoneMicrophone = phoneMicrophone))
+
     @Test
     fun itListsAutomaticAndWhatTheSessionOffersWithReadableNames() {
         assertThat(controls.choices().map { it.label }).containsExactly(
-            app.getString(R.string.audio_device_automatic_current, "Jabra Evolve"),
+            app.getString(R.string.audio_device_automatic_current, headsetMic("Jabra Evolve")),
             app.getString(R.string.audio_device_earpiece),
             app.getString(R.string.audio_device_speaker),
-            "Jabra Evolve",
+            headsetMic("Jabra Evolve"),
+            phoneMic("Jabra Evolve"),
         ).inOrder()
+        assertThat(controls.choices().map { it.phoneMicrophone })
+            .containsExactly(false, false, false, false, true).inOrder()
     }
 
     @Test
@@ -98,7 +114,31 @@ class AudioDeviceControlsTest {
         settings.preferredAudioDevice = PreferredAudioDevice.of(headset)
 
         assertThat(selected()).containsExactly(7)
+        assertThat(selectedLabels()).containsExactly(headsetMic("Jabra Evolve"))
         assertThat(controls.choices().first().label).isEqualTo(app.getString(R.string.audio_device_automatic))
+    }
+
+    /** Of a headset's two entries, the one for the microphone the setting picks is selected. */
+    @Test
+    fun theSelectedHeadsetEntryFollowsTheMicrophoneSetting() {
+        settings.preferredAudioDevice = PreferredAudioDevice.of(headset)
+        settings.isBluetoothMediaPlayback = true
+
+        assertThat(selectedLabels()).containsExactly(phoneMic("Jabra Evolve"))
+
+        settings.isBluetoothMediaPlayback = false
+
+        assertThat(selectedLabels()).containsExactly(headsetMic("Jabra Evolve"))
+    }
+
+    /** "Automatic" names the microphone too, when it picked a headset. */
+    @Test
+    fun automaticNamesTheMicrophoneOfTheHeadsetItPicked() {
+        settings.isBluetoothMediaPlayback = true
+
+        assertThat(selectedLabels()).containsExactly(
+            app.getString(R.string.audio_device_automatic_current, phoneMic("Jabra Evolve")),
+        )
     }
 
     @Test
@@ -121,7 +161,7 @@ class AudioDeviceControlsTest {
 
     @Test
     fun choosingADeviceHandsItToTheSessionAndSavesIt() {
-        controls.choose(2)
+        choose(2)
 
         verify(exactly = 1) { audio.selectDevice(2) }
         assertThat(settings.preferredAudioDevice).isEqualTo(PreferredAudioDevice(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
@@ -130,17 +170,54 @@ class AudioDeviceControlsTest {
     /** A Bluetooth headset is saved by its address; its id is gone at the next connection. */
     @Test
     fun choosingAHeadsetSavesItsAddress() {
-        controls.choose(7)
+        choose(7)
 
         assertThat(settings.preferredAudioDevice)
             .isEqualTo(PreferredAudioDevice(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, "AA"))
+    }
+
+    /** The setting is written before the session gets the device, so it routes the headset as media. */
+    @Test
+    fun choosingAHeadsetWithThePhoneMicrophoneTurnsOnMediaPlaybackFirst() {
+        var mediaPlaybackOnSelect: Boolean? = null
+        every { audio.selectDevice(7) } answers { mediaPlaybackOnSelect = settings.isBluetoothMediaPlayback }
+
+        choose(7, phoneMicrophone = true)
+
+        assertThat(settings.isBluetoothMediaPlayback).isTrue()
+        assertThat(mediaPlaybackOnSelect).isTrue()
+        verify(exactly = 1) { audio.selectDevice(7) }
+        assertThat(settings.preferredAudioDevice)
+            .isEqualTo(PreferredAudioDevice(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, "AA"))
+    }
+
+    @Test
+    fun choosingAHeadsetWithItsOwnMicrophoneTurnsOffMediaPlayback() {
+        settings.isBluetoothMediaPlayback = true
+
+        choose(7, phoneMicrophone = false)
+
+        assertThat(settings.isBluetoothMediaPlayback).isFalse()
+        verify(exactly = 1) { audio.selectDevice(7) }
+    }
+
+    /** The microphone setting belongs to headsets: other devices and "Automatic" leave it as it is. */
+    @Test
+    fun choosingAnotherDeviceOrAutomaticLeavesTheMicrophoneSettingAlone() {
+        settings.isBluetoothMediaPlayback = true
+
+        choose(2)
+        assertThat(settings.isBluetoothMediaPlayback).isTrue()
+
+        choose(null)
+        assertThat(settings.isBluetoothMediaPlayback).isTrue()
     }
 
     @Test
     fun choosingAutomaticForgetsTheSavedDeviceAndTheSessionsPick() {
         settings.preferredAudioDevice = PreferredAudioDevice.of(headset)
 
-        controls.choose(null)
+        choose(null)
 
         assertThat(settings.preferredAudioDevice).isNull()
         verify(exactly = 1) { audio.selectAutomaticDevice() }
@@ -154,7 +231,7 @@ class AudioDeviceControlsTest {
 
         every { audio.devices } returns listOf(earpiece, speaker, headset)
 
-        assertThat(controls.choices().map { it.id }).containsExactly(null, 1, 2, 7).inOrder()
+        assertThat(controls.choices().map { it.id }).containsExactly(null, 1, 2, 7, 7).inOrder()
     }
 
     /** A platform that refused the device list still leaves "Automatic". */
@@ -174,7 +251,8 @@ class AudioDeviceControlsTest {
             app.getString(R.string.audio_device_automatic),
             app.getString(R.string.audio_device_earpiece),
             app.getString(R.string.audio_device_speaker),
-            "Sony WH",
+            headsetMic("Sony WH"),
+            phoneMic("Sony WH"),
         ).inOrder()
         assertThat(selected()).containsExactly(null)
         verify(exactly = 0) { audio.devices }
@@ -184,7 +262,7 @@ class AudioDeviceControlsTest {
     fun withoutAServiceItListsThePlatformsDevices() {
         current = null
 
-        assertThat(controls.choices().map { it.id }).containsExactly(null, 11, 12, 17).inOrder()
+        assertThat(controls.choices().map { it.id }).containsExactly(null, 11, 12, 17, 17).inOrder()
     }
 
     /** The saved headset is selected when it is there, found by address though its id changed. */
@@ -218,10 +296,24 @@ class AudioDeviceControlsTest {
     fun withoutAConnectionAChoiceIsOnlySaved() {
         disconnected()
 
-        controls.choose(17)
+        choose(17)
 
         assertThat(settings.preferredAudioDevice)
             .isEqualTo(PreferredAudioDevice(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, "AA"))
+        verify(exactly = 0) { audio.selectDevice(any()) }
+        audioManager.assertUntouched()
+    }
+
+    @Test
+    fun withoutAConnectionAMicrophoneChoiceIsOnlySaved() {
+        disconnected()
+
+        choose(17, phoneMicrophone = true)
+
+        assertThat(settings.isBluetoothMediaPlayback).isTrue()
+        assertThat(settings.preferredAudioDevice)
+            .isEqualTo(PreferredAudioDevice(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, "AA"))
+        assertThat(selectedLabels()).containsExactly(phoneMic("Sony WH"))
         verify(exactly = 0) { audio.selectDevice(any()) }
         audioManager.assertUntouched()
     }
@@ -231,7 +323,7 @@ class AudioDeviceControlsTest {
         disconnected()
         settings.preferredAudioDevice = PreferredAudioDevice(AudioDeviceInfo.TYPE_BUILTIN_EARPIECE)
 
-        controls.choose(null)
+        choose(null)
 
         assertThat(settings.preferredAudioDevice).isNull()
         verify(exactly = 0) { audio.selectAutomaticDevice() }
@@ -243,7 +335,7 @@ class AudioDeviceControlsTest {
     fun aChoiceAfterTheConnectionWentAwayIsIgnored() {
         disconnected()
 
-        controls.choose(2)
+        choose(2)
 
         verify(exactly = 0) { audio.selectDevice(any()) }
         assertThat(settings.preferredAudioDevice).isNull()
@@ -299,5 +391,29 @@ class AudioDeviceControlsTest {
         assertThat(controls.isEchoCancellationEnabled).isTrue()
         assertThat(settings.echoCancellationOverrides).containsExactly(AudioDeviceCategory.BLUETOOTH, true)
         verify(exactly = 0) { audio.isEchoCancellationEnabled }
+    }
+
+    /** With the phone's microphone a headset plays as media, where no canceller runs. */
+    @Test
+    fun withThePhoneMicrophoneThereIsNoEchoSwitchForAHeadset() {
+        settings.isBluetoothMediaPlayback = true
+
+        assertThat(controls.echoCategory).isNull()
+        controls.setEchoCancellationEnabled(true)
+        assertThat(settings.echoCancellationOverrides).isEmpty()
+
+        every { audio.activeDevice } returns speaker
+
+        assertThat(controls.echoCategory).isEqualTo(AudioDeviceCategory.SPEAKER)
+    }
+
+    @Test
+    fun withoutAConnectionThereIsNoEchoSwitchForASavedHeadsetWithThePhoneMicrophone() {
+        disconnected()
+        settings.isBluetoothMediaPlayback = true
+        settings.preferredAudioDevice = PreferredAudioDevice(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, "AA")
+
+        assertThat(controls.echoCategory).isNull()
+        assertThat(controls.isEchoCancellationEnabled).isFalse()
     }
 }

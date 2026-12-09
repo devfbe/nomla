@@ -234,6 +234,8 @@
     <string name="audio_device_automatic">Automatikus</string>
     <string name="audio_device_automatic_current">Automatikus (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (nincs csatlakoztatva)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (a fejhallgató mikrofonja)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (a telefon mikrofonja)</string>
     <string name="microphone_blocked">Az Android letiltotta a mikrofont – nyisd meg a Nomlát az újbóli adáshoz.</string>
     <string name="self_status_muted">Némítva</string>
     <string name="self_status_deafened">Süketítve</string>

@@ -246,6 +246,8 @@
     <string name="audio_device_automatic">Automaattinen</string>
     <string name="audio_device_automatic_current">Automaattinen (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (ei yhdistetty)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (kuulokkeiden mikrofoni)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (puhelimen mikrofoni)</string>
     <string name="microphone_blocked">Android esti mikrofonin – avaa Nomla lähettääksesi taas.</string>
     <string name="self_status_muted">Mykistetty</string>
     <string name="self_status_deafened">Hiljennetty</string>

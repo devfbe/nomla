@@ -122,6 +122,8 @@
     <string name="audio_device_automatic">Automātiski</string>
     <string name="audio_device_automatic_current">Automātiski (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (nav pievienots)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (austiņu mikrofons)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (tālruņa mikrofons)</string>
     <string name="connect">Savienot</string>
     <string name="connectToServer">Savienot ar serveri</string>
     <string name="messageToUser">Rakstīt ziņojumu lietotājam „%s”</string>

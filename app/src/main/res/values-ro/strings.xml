@@ -143,6 +143,8 @@
     <string name="audio_device_automatic">Automat</string>
     <string name="audio_device_automatic_current">Automat (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (neconectat)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (microfonul căștilor)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (microfonul telefonului)</string>
     <string name="connect">Conectează</string>
     <string name="connectToServer">Conectare la server</string>
     <string name="edit">Editează</string>

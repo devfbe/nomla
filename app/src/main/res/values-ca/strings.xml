@@ -247,6 +247,8 @@
     <string name="audio_device_automatic">Automàtic</string>
     <string name="audio_device_automatic_current">Automàtic (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (no connectat)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (micròfon dels auriculars)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (micròfon del telèfon)</string>
     <string name="microphone_blocked">Android ha blocat el micròfon: obriu el Nomla per tornar a transmetre.</string>
     <string name="self_status_muted">Silenciat</string>
     <string name="self_status_deafened">Ensordit</string>

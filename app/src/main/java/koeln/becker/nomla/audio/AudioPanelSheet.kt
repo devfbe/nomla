@@ -160,17 +160,17 @@ class AudioPanelSheet : BottomSheetDialogFragment() {
         val group = binding.audioPanelDevices
         group.setOnCheckedChangeListener(null)
         group.removeAllViews()
-        val choiceByView = mutableMapOf<Int, Int?>()
+        val choiceByView = mutableMapOf<Int, AudioDeviceChoice>()
         for (choice in choices) {
             val button = ItemAudioDeviceBinding.inflate(layoutInflater, group, false).root
             button.id = View.generateViewId()
             button.text = choice.label
-            choiceByView[button.id] = choice.id
+            choiceByView[button.id] = choice
             group.addView(button)
             if (choice.selected) group.check(button.id)
         }
         group.setOnCheckedChangeListener { _, viewId ->
-            if (viewId in choiceByView) controls?.choose(choiceByView[viewId])
+            choiceByView[viewId]?.let { controls?.choose(it) }
         }
     }
 
@@ -190,7 +190,8 @@ class AudioPanelSheet : BottomSheetDialogFragment() {
     private fun startMicCheck() {
         val binding = binding ?: return
         if (sessions.currentState !is SessionState.Disconnected) return
-        // No session: the switch shows the echo canceller of the saved device's kind, which is this.
+        // No session: the switch shows the echo canceller of the saved device's kind, which is this;
+        // with a headset that only plays there is none, and the check plays nothing to cancel.
         val echoCategory = controls?.echoCategory ?: AudioDeviceCategory.SPEAKER
         val vad = micCheck?.start(loopback = false, echoCategory = echoCategory)
         if (vad == null) {

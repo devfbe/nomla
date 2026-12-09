@@ -249,6 +249,8 @@
     <string name="audio_device_automatic">Автоматично</string>
     <string name="audio_device_automatic_current">Автоматично (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (не під’єднано)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (мікрофон гарнітури)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (мікрофон телефона)</string>
     <string name="microphone_blocked">Android заблокував мікрофон – відкрийте Nomla, щоб знову передавати.</string>
     <string name="self_status_muted">Мікрофон вимкнено</string>
     <string name="self_status_deafened">Звук вимкнено</string>
