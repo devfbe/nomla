@@ -243,6 +243,32 @@ class AudioPanelSheetTest {
         assertThat(settings.preferredAudioDevice).isEqualTo(PreferredAudioDevice(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
     }
 
+    /** A headset is offered with either microphone; the phone's makes it play as media, keys included. */
+    @Test
+    fun aHeadsetCanBePickedWithThePhoneMicrophone() {
+        val headset = CommunicationDevice(7, AudioDeviceInfo.TYPE_BLUETOOTH_SCO, "Jabra Evolve", "AA")
+        val speaker = CommunicationDevice(2, AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, "Pixel")
+        every { audio.devices } returns listOf(speaker, headset)
+        every { audio.activeDevice } returns headset
+        state.value = SessionState.Connected
+        launch(DrawerAdapter.ITEM_SERVER)
+        val panel = openPanel()
+        assertThat(panel.devices().drop(2).map { it.text.toString() }).containsExactly(
+            app.getString(R.string.audio_device_bluetooth_headset_mic, "Jabra Evolve"),
+            app.getString(R.string.audio_device_bluetooth_phone_mic, "Jabra Evolve"),
+        ).inOrder()
+        assertThat(activity.volumeControlStream).isEqualTo(Settings.PLAYBACK_STREAM)
+
+        panel.devices()[3].performClick()
+        idleMainLooper()
+
+        assertThat(settings.isBluetoothMediaPlayback).isTrue()
+        verify(exactly = 1) { audio.selectDevice(7) }
+        assertThat(panel.devices()[3].isChecked).isTrue()
+        assertThat(panel.find<View>(R.id.audio_panel_echo).visibility).isEqualTo(View.GONE)
+        assertThat(activity.volumeControlStream).isEqualTo(AudioManager.USE_DEFAULT_STREAM_TYPE)
+    }
+
     @Test
     fun theEchoSwitchWritesTheOverrideForTheSavedDevicesKind() {
         launch(DrawerAdapter.ITEM_FAVOURITES)

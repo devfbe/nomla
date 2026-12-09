@@ -212,6 +212,8 @@
     <string name="audio_device_automatic">تلقائي</string>
     <string name="audio_device_automatic_current">تلقائي (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (غير متصل)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (ميكروفون السماعة)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (ميكروفون الهاتف)</string>
     <string name="microphone_blocked">حظر Android الميكروفون – افتح Nomla لتعود إلى الإرسال.</string>
     <string name="self_status_muted">مكتوم</string>
     <string name="self_status_deafened">أصم</string>

@@ -113,6 +113,8 @@
     <string name="audio_device_automatic">Tự động</string>
     <string name="audio_device_automatic_current">Tự động (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (chưa kết nối)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (micrô tai nghe)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (micrô điện thoại)</string>
     <string name="connect">Kết nối</string>
     <string name="connectToServer">Kết nối tới máy chủ</string>
     <string name="edit">Sửa</string>

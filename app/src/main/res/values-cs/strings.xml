@@ -247,6 +247,8 @@
     <string name="audio_device_automatic">Automaticky</string>
     <string name="audio_device_automatic_current">Automaticky (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (nepřipojeno)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (mikrofon sluchátek)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (mikrofon telefonu)</string>
     <string name="microphone_blocked">Mikrofon zablokován Androidem – otevřete Nomlu, abyste mohli znovu vysílat.</string>
     <string name="self_status_muted">Ztlumeno</string>
     <string name="self_status_deafened">Ohlušeno</string>

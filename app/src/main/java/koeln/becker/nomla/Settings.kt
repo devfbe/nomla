@@ -305,7 +305,7 @@ class Settings internal constructor(context: Context) {
     var isBluetoothScoEnabled: Boolean by pref(BLUETOOTH_SCO)
 
     /** Whether a Bluetooth headset only plays, as media, while the phone's microphone records. */
-    val isBluetoothMediaPlayback: Boolean by pref(BLUETOOTH_MEDIA_PLAYBACK)
+    var isBluetoothMediaPlayback: Boolean by pref(BLUETOOTH_MEDIA_PLAYBACK)
 
     val mediaButtonAction: MediaButtonAction by entry(MEDIA_BUTTON_ACTION)
 

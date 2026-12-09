@@ -131,6 +131,10 @@ class NomlaActivity :
         lifecycleScope.launch {
             settings.changes(Settings.STAY_AWAKE).collect { setStayAwake(settings.shouldStayAwake) }
         }
+        followVolumeStream()
+        lifecycleScope.launch {
+            settings.changes(Settings.BLUETOOTH_MEDIA_PLAYBACK).collect { followVolumeStream() }
+        }
 
         drawer = MainDrawer(
             this, binding.drawerLayout, binding.leftDrawer, binding.toolbar,
@@ -170,10 +174,9 @@ class NomlaActivity :
     /**
      * The volume keys set the call stream, the one voice plays on. With Bluetooth media playback a
      * headset plays on the music stream instead, so the keys are left to follow whatever plays.
-     * Read on every resume, as the switch is on the settings screen.
+     * Set again on every change, as both the settings screen and the audio panel switch it.
      */
-    override fun onResume() {
-        super.onResume()
+    private fun followVolumeStream() {
         volumeControlStream = if (settings.isBluetoothMediaPlayback) {
             android.media.AudioManager.USE_DEFAULT_STREAM_TYPE
         } else {

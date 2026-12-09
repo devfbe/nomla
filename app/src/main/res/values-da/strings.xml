@@ -162,6 +162,8 @@
     <string name="audio_device_automatic">Automatisk</string>
     <string name="audio_device_automatic_current">Automatisk (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (ikke forbundet)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (headsettets mikrofon)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (telefonens mikrofon)</string>
     <string name="microphone_blocked">Mikrofonen er blokeret af Android – åbn Nomla for at sende igen.</string>
     <string name="nomlaDisconnected">Nomla afbrudt</string>
     <string name="shareMessage">Deltag i denne Mumble-server med Nomla. %s</string>

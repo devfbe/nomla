@@ -249,6 +249,8 @@
     <string name="audio_device_automatic">Automatiskt</string>
     <string name="audio_device_automatic_current">Automatiskt (%1$s)</string>
     <string name="audio_device_not_connected">%1$s (inte ansluten)</string>
+    <string name="audio_device_bluetooth_headset_mic">%1$s (headsetets mikrofon)</string>
+    <string name="audio_device_bluetooth_phone_mic">%1$s (telefonens mikrofon)</string>
     <string name="microphone_blocked">Mikrofonen blockeras av Android – öppna Nomla för att sända igen.</string>
     <string name="self_status_muted">Tystad</string>
     <string name="self_status_deafened">Dövad</string>
